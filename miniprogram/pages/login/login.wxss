@@ -1,0 +1,169 @@
+/* pages/login/login.wxss */
+.login-page {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部背景区 */
+.login-top {
+  position: relative;
+  height: 480rpx;
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 40%, #1976d2 70%, #1e88e5 100%);
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.bg-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.35) 0%, rgba(0,0,0,.05) 60%, transparent 100%);
+}
+.brand-area {
+  position: relative;
+  z-index: 1;
+  padding: 0 60rpx 60rpx;
+}
+.brand-title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 4rpx;
+}
+.brand-sub {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255,255,255,.8);
+  margin-top: 12rpx;
+  letter-spacing: 4rpx;
+}
+
+/* 表单卡片 */
+.form-card {
+  flex: 1;
+  margin-top: -40rpx;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 56rpx 52rpx 40rpx;
+  position: relative;
+  z-index: 2;
+}
+.form-header {
+  margin-bottom: 48rpx;
+}
+.form-title {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 600;
+  color: #222;
+}
+.form-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+/* 输入框 */
+.form-body {
+  margin-bottom: 20rpx;
+}
+.input-wrap {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  margin-bottom: 8rpx;
+}
+.input-wrap:last-of-type {
+  margin-bottom: 0;
+}
+.input-icon {
+  font-size: 36rpx;
+  width: 56rpx;
+  text-align: center;
+  flex-shrink: 0;
+  filter: grayscale(100%);
+  opacity: 0.45;
+}
+.input-field {
+  flex: 1;
+  height: 96rpx;
+  font-size: 30rpx;
+  color: #333;
+  padding-left: 8rpx;
+}
+.ph {
+  color: #c0c4cc;
+  font-size: 28rpx;
+}
+
+/* picker */
+.picker-field {
+  flex: 1;
+  height: 96rpx;
+}
+.picker-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 96rpx;
+  font-size: 30rpx;
+  color: #333;
+  padding-left: 8rpx;
+}
+.arrow {
+  font-size: 36rpx;
+  color: #c0c4cc;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 56rpx;
+  width: 100%;
+  height: 92rpx;
+  background: #1976d2;
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 12rpx;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+.submit-btn::after {
+  border: none;
+}
+.submit-btn[loading] {
+  background: #5a9fd6;
+}
+
+/* 切换行 */
+.switch-row {
+  text-align: center;
+  margin-top: 40rpx;
+  font-size: 26rpx;
+}
+.switch-hint {
+  color: #999;
+}
+.switch-link {
+  color: #1976d2;
+  margin-left: 6rpx;
+}
+
+/* 底部 */
+.footer-text {
+  text-align: center;
+  font-size: 22rpx;
+  color: #c0c4cc;
+  padding: 30rpx 0 50rpx;
+  letter-spacing: 2rpx;
+}

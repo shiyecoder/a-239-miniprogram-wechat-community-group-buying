@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.LeaderInfoMapper">
+    <select id="findList" resultType="com.community.entity.LeaderInfo">
+        SELECT l.*, u.username, u.audit_status FROM leader_info l
+        LEFT JOIN sys_user u ON l.user_id = u.id
+        <where>
+            <if test="realName != null and realName != ''">
+                AND l.real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
+            <if test="communityName != null and communityName != ''">
+                AND l.community_name LIKE CONCAT('%', #{communityName}, '%')
+            </if>
+            <if test="auditStatus != null">
+                AND u.audit_status = #{auditStatus}
+            </if>
+        </where>
+        ORDER BY l.create_time DESC
+    </select>
+    <select id="findById" resultType="com.community.entity.LeaderInfo">
+        SELECT l.*, u.username, u.audit_status FROM leader_info l
+        LEFT JOIN sys_user u ON l.user_id = u.id WHERE l.id = #{id}
+    </select>
+    <select id="findByUserId" resultType="com.community.entity.LeaderInfo">
+        SELECT l.*, u.username, u.audit_status FROM leader_info l
+        LEFT JOIN sys_user u ON l.user_id = u.id WHERE l.user_id = #{userId}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO leader_info (user_id, real_name, phone, community_name, community_address, pickup_address, commission_rate)
+        VALUES (#{userId}, #{realName}, #{phone}, #{communityName}, #{communityAddress}, #{pickupAddress}, #{commissionRate})
+    </insert>
+    <update id="update">
+        UPDATE leader_info
+        <set>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="communityName != null">community_name = #{communityName},</if>
+            <if test="communityAddress != null">community_address = #{communityAddress},</if>
+            <if test="pickupAddress != null">pickup_address = #{pickupAddress},</if>
+            <if test="commissionRate != null">commission_rate = #{commissionRate},</if>
+            <if test="totalIncome != null">total_income = #{totalIncome},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">DELETE FROM leader_info WHERE id = #{id}</delete>
+    <select id="leaderRanking" resultType="java.util.Map">
+        SELECT l.real_name as name, IFNULL(l.total_income, 0) as value
+        FROM leader_info l
+        LEFT JOIN sys_user u ON l.user_id = u.id
+        WHERE u.status = 1
+        ORDER BY l.total_income DESC LIMIT 10
+    </select>
+</mapper>

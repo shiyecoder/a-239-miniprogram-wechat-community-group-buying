@@ -1,0 +1,103 @@
+<!-- 团长中心页面 -->
+<view class="leader-page">
+  <!-- 数据概览 -->
+  <view class="stats-card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value">{{stats.todayOrders || 0}}</view>
+        <view class="stat-label">今日订单</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">¥{{stats.todaySales || '0.00'}}</view>
+        <view class="stat-label">今日销售</view>
+      </view>
+    </view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value">¥{{stats.totalCommission || '0.00'}}</view>
+        <view class="stat-label">累计佣金</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.totalOrders || 0}}</view>
+        <view class="stat-label">累计订单</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="goPage" data-url="/pages/leader/verify">
+      <view class="menu-icon-wrap verify-bg">
+        <text class="menu-icon">📱</text>
+      </view>
+      <text class="menu-text">核销提货</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/leader/orders">
+      <view class="menu-icon-wrap orders-bg">
+        <text class="menu-icon">📋</text>
+      </view>
+      <text class="menu-text">订单管理</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/leader/commission">
+      <view class="menu-icon-wrap commission-bg">
+        <text class="menu-icon">💰</text>
+      </view>
+      <text class="menu-text">佣金明细</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/order/list">
+      <view class="menu-icon-wrap cart-bg">
+        <text class="menu-icon">📦</text>
+      </view>
+      <text class="menu-text">我的订单</text>
+    </view>
+  </view>
+
+  <!-- 自提点信息 -->
+  <view class="section">
+    <view class="section-header-row">
+      <text class="section-title">我的自提点</text>
+      <text class="edit-btn" bindtap="goPage" data-url="/pages/leader/editPickup">编辑</text>
+    </view>
+    <view class="info-row">
+      <text class="label">社区名称</text>
+      <text class="value">{{leaderInfo.communityName || '暂无'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">小区地址</text>
+      <text class="value">{{leaderInfo.communityAddress || '暂无'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">提货地址</text>
+      <text class="value">{{leaderInfo.pickupAddress || '暂无'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">联系电话</text>
+      <text class="value">{{leaderInfo.phone || '暂无'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">佣金比例</text>
+      <text class="value">{{leaderInfo.commissionRate || 0}}%</text>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="section">
+    <view class="section-title">最近订单</view>
+    <view class="recent-order" wx:for="{{recentOrders}}" wx:key="id" bindtap="goOrderDetail" data-id="{{item.id}}">
+      <view class="recent-order-left">
+        <view class="recent-order-name">{{item.goodsName || '商品'}}</view>
+        <view class="recent-order-time">{{item.createTime}}</view>
+      </view>
+      <view class="recent-order-right">
+        <view class="recent-order-amount">¥{{item.totalAmount}}</view>
+        <view class="recent-order-status status-{{item.status}}">{{item.statusText}}</view>
+      </view>
+    </view>
+    <view class="empty-text" wx:if="{{recentOrders.length === 0}}">暂无订单</view>
+    <view class="view-more" wx:if="{{recentOrders.length > 0}}" bindtap="goPage" data-url="/pages/leader/orders">
+      <text>查看全部订单 ></text>
+    </view>
+  </view>
+</view>

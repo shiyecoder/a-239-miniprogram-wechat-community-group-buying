@@ -1,0 +1,215 @@
+<!-- 订单详情页面 -->
+<view class="order-detail">
+  <!-- 状态卡片 -->
+  <view class="status-card status-bg-{{order.status}}">
+    <text class="status-icon">{{statusIcon[order.status]}}</text>
+    <text class="status-text">{{statusText[order.status]}}</text>
+    <text class="status-desc">{{statusDesc[order.status]}}</text>
+    <view class="countdown-row" wx:if="{{order.status === 0 && countdown}}">
+      <text class="countdown-label">剩余支付时间</text>
+      <text class="countdown-time">{{countdown}}</text>
+    </view>
+  </view>
+
+  <!-- 自提信息 -->
+  <view class="section">
+    <view class="section-title">自提信息</view>
+    <view class="info-row">
+      <text class="label">自提点</text>
+      <text class="value">{{order.communityName || '暂无'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.pickupAddress}}">
+      <text class="label">提货地址</text>
+      <text class="value">{{order.pickupAddress}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.leaderName}}">
+      <text class="label">团长</text>
+      <text class="value">{{order.leaderName}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.pickupCode && (order.status === 2 || order.status === 3)}}">
+      <text class="label">提货码</text>
+      <text class="pickup-code">{{order.pickupCode}}</text>
+    </view>
+  </view>
+
+  <!-- 提货码醒目提示（待自提时） -->
+  <view class="pickup-card" wx:if="{{order.status === 2 && order.pickupCode}}">
+    <view class="pickup-card-title">请凭提货码到自提点取货</view>
+    <view class="pickup-card-code">{{order.pickupCode}}</view>
+    <view class="pickup-card-tip">请将此提货码出示给团长进行核销</view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="section">
+    <view class="section-title">商品信息</view>
+    <view class="goods-item">
+      <image class="goods-img" src="{{order.goodsImage || '/images/default.png'}}" mode="aspectFill"></image>
+      <view class="goods-info">
+        <view class="goods-name">{{order.goodsName || '商品'}}</view>
+        <view class="goods-bottom">
+          <text class="goods-price">¥{{order.totalAmount}}</text>
+          <text class="goods-qty">×{{order.quantity}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="section">
+    <view class="section-title">订单信息</view>
+    <view class="info-row">
+      <text class="label">订单编号</text>
+      <text class="value">{{order.orderNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">下单时间</text>
+      <text class="value">{{order.createTime}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.payTime}}">
+      <text class="label">支付时间</text>
+      <text class="value">{{order.payTime}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.remark}}">
+      <text class="label">备注</text>
+      <text class="value">{{order.remark}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">商品数量</text>
+      <text class="value">{{order.quantity}}件</text>
+    </view>
+    <view class="info-row total-row">
+      <text class="label">订单金额</text>
+      <text class="total-price">¥{{order.totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 拼团信息（待成团状态） -->
+  <view class="section" wx:if="{{order.status === 6 && groupInfo}}">
+    <view class="section-title">拼团信息</view>
+    <view class="info-row">
+      <text class="label">拼团状态</text>
+      <text class="value" style="color:#e64340;font-weight:bold">等待成团中</text>
+    </view>
+    <view class="info-row">
+      <text class="label">拼团进度</text>
+      <text class="value">{{groupInfo.currentNum}}/{{groupInfo.requiredNum}}人</text>
+    </view>
+    <view class="info-row" wx:if="{{groupInfo.expireTime}}">
+      <text class="label">过期时间</text>
+      <text class="value">{{groupInfo.expireTime}}</text>
+    </view>
+    <view class="group-progress-bar">
+      <view class="group-progress-fill" style="width:{{groupInfo.currentNum / groupInfo.requiredNum * 100}}%"></view>
+    </view>
+    <view class="group-tip-text">还差{{groupInfo.requiredNum - groupInfo.currentNum}}人即可成团，成团后自动发货</view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions" wx:if="{{order.status === 0 || order.status === 1 || order.status === 2 || order.status === 6}}">
+    <view class="action-btn cancel" wx:if="{{order.status === 0}}" bindtap="cancelOrder">取消订单</view>
+    <view class="action-btn primary" wx:if="{{order.status === 0}}" bindtap="showPayPanel">立即付款</view>
+    <view class="action-btn warn" wx:if="{{order.status === 1 || order.status === 2}}" bindtap="applyRefund">申请退款</view>
+    <view class="action-btn cancel" wx:if="{{order.status === 6}}" bindtap="cancelOrder">取消订单</view>
+  </view>
+</view>
+
+<!-- 支付面板 -->
+<view class="pay-mask" wx:if="{{showPay}}" bindtap="closePayPanel">
+  <view class="pay-panel" catchtap="stopBubble">
+    <!-- 关闭按钮 -->
+    <text class="pay-close" bindtap="closePayPanel">✕</text>
+
+    <!-- 支付金额 -->
+    <view class="pay-amount-section">
+      <text class="pay-label">支付金额</text>
+      <view class="pay-amount">
+        <text class="pay-symbol">¥</text>
+        <text class="pay-number">{{order.totalAmount}}</text>
+      </view>
+      <text class="pay-shop">莲池区社区团购</text>
+    </view>
+
+    <!-- 支付方式 -->
+    <view class="pay-methods">
+      <view class="pay-method active">
+        <view class="method-left">
+          <text class="method-icon wechat-icon">💬</text>
+          <view class="method-info">
+            <text class="method-name">微信支付</text>
+            <text class="method-desc">推荐使用</text>
+          </view>
+        </view>
+        <view class="method-radio checked"></view>
+      </view>
+    </view>
+
+    <!-- 确认支付按钮 -->
+    <view class="pay-confirm-btn" bindtap="confirmPay">确认支付</view>
+  </view>
+</view>
+
+<!-- 输入密码面板 -->
+<view class="pay-mask" wx:if="{{showPassword}}">
+  <view class="pwd-panel" catchtap="">
+    <view class="pwd-header">
+      <text class="pay-close" bindtap="cancelPassword">✕</text>
+      <text class="pwd-title">请输入支付密码</text>
+      <text class="pwd-amount">¥{{order.totalAmount}}</text>
+      <text class="pwd-tip">提示：输入任意6位数字即可完成模拟支付</text>
+    </view>
+    <view class="pwd-dots">
+      <view class="pwd-dot {{pwdLength >= 1 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 2 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 3 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 4 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 5 ? 'filled' : ''}}"></view>
+      <view class="pwd-dot {{pwdLength >= 6 ? 'filled' : ''}}"></view>
+    </view>
+    <view class="pwd-keyboard">
+      <view class="key-row">
+        <view class="key" bindtap="onKeyTap" data-key="1">1</view>
+        <view class="key" bindtap="onKeyTap" data-key="2">2</view>
+        <view class="key" bindtap="onKeyTap" data-key="3">3</view>
+      </view>
+      <view class="key-row">
+        <view class="key" bindtap="onKeyTap" data-key="4">4</view>
+        <view class="key" bindtap="onKeyTap" data-key="5">5</view>
+        <view class="key" bindtap="onKeyTap" data-key="6">6</view>
+      </view>
+      <view class="key-row">
+        <view class="key" bindtap="onKeyTap" data-key="7">7</view>
+        <view class="key" bindtap="onKeyTap" data-key="8">8</view>
+        <view class="key" bindtap="onKeyTap" data-key="9">9</view>
+      </view>
+      <view class="key-row">
+        <view class="key key-empty"></view>
+        <view class="key" bindtap="onKeyTap" data-key="0">0</view>
+        <view class="key key-del" bindtap="onKeyDelete">⌫</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 支付结果 -->
+<view class="result-mask" wx:if="{{showResult}}">
+  <view class="result-panel">
+    <view class="result-icon success">✓</view>
+    <text class="result-title">支付成功</text>
+    <text class="result-amount">¥{{order.totalAmount}}</text>
+    <text class="result-tip">{{order.status === 6 ? '已加入拼团，等待其他用户参团成功后自动发货' : '订单正在处理中，请耐心等待'}}</text>
+    <view class="result-btn" bindtap="closeResult">完成</view>
+  </view>
+</view>
+
+<!-- 退款原因弹窗 -->
+<view class="refund-mask" wx:if="{{showRefund}}" bindtap="closeRefund">
+  <view class="refund-panel" catchtap="stopBubble">
+    <text class="refund-title">申请退款</text>
+    <text class="refund-amount">退款金额：¥{{order.totalAmount}}</text>
+    <textarea class="refund-input" placeholder="请输入退款原因" value="{{refundReason}}" bindinput="onRefundInput" maxlength="200"></textarea>
+    <view class="refund-btns">
+      <view class="refund-btn cancel" bindtap="closeRefund">取消</view>
+      <view class="refund-btn confirm" bindtap="submitRefund">提交申请</view>
+    </view>
+  </view>
+</view>

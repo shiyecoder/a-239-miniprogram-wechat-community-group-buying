@@ -1,0 +1,157 @@
+<!--pages/index/index.wxml-->
+<view class="index-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索商品" confirm-type="search" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch"/>
+    </view>
+  </view>
+
+  <!-- 轮播广告 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="{{3000}}">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image class="banner-img" src="{{item.image ? baseUrl + item.image : '/images/default.png'}}" mode="aspectFill"/>
+    </swiper-item>
+    <swiper-item wx:if="{{banners.length === 0}}">
+      <view class="banner-placeholder">莲池区社区团购 · 新鲜好价</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告 -->
+  <view class="notice-bar" wx:if="{{notices.length > 0}}" bindtap="showNotice">
+    <text class="notice-icon">📢</text>
+    <swiper class="notice-swiper" vertical autoplay circular interval="{{4000}}" bindchange="onNoticeChange">
+      <swiper-item wx:for="{{notices}}" wx:key="id">
+        <text class="notice-text">{{item.title}}</text>
+      </swiper-item>
+    </swiper>
+    <text class="notice-arrow">></text>
+  </view>
+
+  <!-- 公告详情弹窗 -->
+  <view class="notice-mask" wx:if="{{showNoticeDetail}}" bindtap="closeNotice">
+    <view class="notice-popup" catchtap="">
+      <view class="notice-popup-header">
+        <text class="notice-popup-title">{{currentNotice.title}}</text>
+        <text class="notice-popup-close" bindtap="closeNotice">✕</text>
+      </view>
+      <view class="notice-popup-time">{{currentNotice.createTime}}</view>
+      <scroll-view scroll-y class="notice-popup-body">
+        <view class="notice-popup-content">{{currentNotice.content}}</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 团长工作台（仅团长可见） -->
+  <block wx:if="{{isLeader}}">
+    <!-- 待办通知 -->
+    <view class="leader-notify">
+      <view class="notify-title">📋 工作待办</view>
+      <view class="notify-grid">
+        <view class="notify-item" bindtap="goLeaderPage" data-url="/pages/leader/orders?tab=1">
+          <view class="notify-num {{leaderOrders.toShip > 0 ? 'has-task' : ''}}">{{leaderOrders.toShip}}</view>
+          <view class="notify-label">待发货</view>
+        </view>
+        <view class="notify-item" bindtap="goLeaderPage" data-url="/pages/leader/orders?tab=2">
+          <view class="notify-num {{leaderOrders.toPickup > 0 ? 'has-task' : ''}}">{{leaderOrders.toPickup}}</view>
+          <view class="notify-label">待自提</view>
+        </view>
+        <view class="notify-item" bindtap="goLeaderPage" data-url="/pages/leader/orders?tab=-1">
+          <view class="notify-num {{leaderOrders.refunding > 0 ? 'has-task' : ''}}">{{leaderOrders.refunding}}</view>
+          <view class="notify-label">退款中</view>
+        </view>
+        <view class="notify-item">
+          <view class="notify-num done">{{leaderOrders.todayCompleted}}</view>
+          <view class="notify-label">今日完成</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="leader-quick">
+      <view class="quick-item" bindtap="goLeaderPage" data-url="/pages/leader/verify">
+        <view class="quick-icon-wrap" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">
+          <text class="quick-icon">📱</text>
+        </view>
+        <text class="quick-text">核销提货</text>
+      </view>
+      <view class="quick-item" bindtap="goLeaderPage" data-url="/pages/leader/orders">
+        <view class="quick-icon-wrap" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+          <text class="quick-icon">📋</text>
+        </view>
+        <text class="quick-text">订单管理</text>
+      </view>
+      <view class="quick-item" bindtap="goLeaderPage" data-url="/pages/leader/commission">
+        <view class="quick-icon-wrap" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+          <text class="quick-icon">💰</text>
+        </view>
+        <text class="quick-text">佣金明细</text>
+      </view>
+      <view class="quick-item" bindtap="goLeaderPage" data-url="/pages/leader/index">
+        <view class="quick-icon-wrap" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">
+          <text class="quick-icon">👑</text>
+        </view>
+        <text class="quick-text">团长中心</text>
+      </view>
+    </view>
+
+    <!-- 最近订单 -->
+    <view class="leader-recent">
+      <view class="recent-header">
+        <text class="recent-title">最近订单</text>
+        <text class="recent-more" bindtap="goLeaderPage" data-url="/pages/leader/orders">全部 ></text>
+      </view>
+      <view class="recent-item" wx:for="{{leaderRecentOrders}}" wx:key="id" bindtap="goLeaderOrderDetail" data-id="{{item.id}}">
+        <view class="recent-left">
+          <view class="recent-name">{{item.goodsName || '商品'}}</view>
+          <view class="recent-time">{{item.createTime}}</view>
+        </view>
+        <view class="recent-right">
+          <view class="recent-amount">¥{{item.totalAmount}}</view>
+          <view class="recent-status status-{{item.status}}">{{item.statusText}}</view>
+        </view>
+      </view>
+      <view class="recent-empty" wx:if="{{leaderRecentOrders.length === 0}}">暂无订单</view>
+    </view>
+  </block>
+
+  <!-- 普通用户内容 -->
+  <block wx:if="{{!isLeader}}">
+    <!-- 分类快捷入口 -->
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goCategory" data-id="{{item.id}}" data-name="{{item.categoryName}}">
+        <view class="category-icon-wrap">
+          <text class="category-icon">{{categoryIcons[index % categoryIcons.length]}}</text>
+        </view>
+        <text class="category-name">{{item.categoryName}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 商品列表（普通用户始终显示，团长仅在搜索时显示） -->
+  <block wx:if="{{!isLeader || keyword}}">
+    <!-- 热门商品 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">{{keyword ? '搜索结果' : '热门团购'}}</text>
+        <text class="section-more" wx:if="{{!isLeader}}" bindtap="goMore">更多 ></text>
+      </view>
+      <view class="goods-list">
+        <view class="goods-item" wx:for="{{goodsList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="goods-img" src="{{item.mainImage ? baseUrl + item.mainImage : '/images/default.png'}}" mode="aspectFill"/>
+          <view class="goods-info">
+            <text class="goods-name">{{item.goodsName}}</text>
+            <view class="goods-price-row">
+              <text class="price">¥{{item.groupPrice}}</text>
+              <text class="price-old">¥{{item.price}}</text>
+            </view>
+            <text class="goods-sales">已售{{item.sales || 0}}件</text>
+          </view>
+        </view>
+      </view>
+      <view class="recent-empty" wx:if="{{keyword && goodsList.length === 0 && !loading}}">未找到相关商品</view>
+    </view>
+  </block>
+
+</view>

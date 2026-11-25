@@ -1,0 +1,91 @@
+<!-- 地址管理页面 -->
+<view class="address-page">
+  <view class="address-list" wx:if="{{list.length > 0}}">
+    <view class="address-card {{item.isDefault ? 'default' : ''}}" wx:for="{{list}}" wx:key="id">
+      <view class="address-info" bindtap="selectAddress" data-item="{{item}}">
+        <view class="address-top">
+          <text class="name">{{item.name}}</text>
+          <text class="phone">{{item.phone}}</text>
+          <text class="default-tag" wx:if="{{item.isDefault}}">默认</text>
+        </view>
+        <view class="address-detail">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</view>
+      </view>
+      <view class="address-actions">
+        <view class="action" bindtap="setDefault" data-id="{{item.id}}">
+          <text class="action-icon">{{item.isDefault ? '◉' : '○'}}</text>
+          <text>默认地址</text>
+        </view>
+        <view class="action-right">
+          <view class="action" bindtap="editAddress" data-item="{{item}}">
+            <text>编辑</text>
+          </view>
+          <view class="action" bindtap="deleteAddress" data-id="{{item.id}}">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{list.length === 0 && !showForm}}">
+    <text class="empty-icon">📍</text>
+    <text class="empty-text">暂无收货地址</text>
+  </view>
+
+  <!-- 新增/编辑表单（内联，非弹窗） -->
+  <view class="form-card" wx:if="{{showForm}}">
+    <view class="form-header">
+      <text class="form-title">{{editId ? '编辑地址' : '新增地址'}}</text>
+      <text class="form-close" bindtap="hideForm">✕</text>
+    </view>
+
+    <!-- 地图选点区域 -->
+    <view class="map-section">
+      <view class="map-label">收货位置</view>
+      <view class="map-wrap" bindtap="openMap">
+        <map
+          id="addressMap"
+          class="address-map"
+          latitude="{{mapLat}}"
+          longitude="{{mapLng}}"
+          scale="15"
+          markers="{{markers}}"
+          show-location
+        ></map>
+        <view class="map-overlay">
+          <text class="map-overlay-icon">📍</text>
+          <text class="map-overlay-text">{{mapAddress || '点击地图选择位置'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 地址详情（地图选取后自动填充） -->
+    <view class="region-info" wx:if="{{form.province}}">
+      <text class="region-tag">{{form.province}}</text>
+      <text class="region-tag">{{form.city}}</text>
+      <text class="region-tag">{{form.district}}</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">详细地址</text>
+      <textarea class="form-textarea" placeholder="门牌号、楼层等详细信息" value="{{form.detail}}" bindinput="onInput" data-field="detail" maxlength="200"></textarea>
+    </view>
+    <view class="form-group">
+      <text class="form-label">收货人</text>
+      <input class="form-input" placeholder="收货人姓名" value="{{form.name}}" bindinput="onInput" data-field="name" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">手机号</text>
+      <input class="form-input" placeholder="手机号码" value="{{form.phone}}" bindinput="onInput" data-field="phone" type="number" maxlength="11" />
+    </view>
+
+    <view class="form-btns">
+      <view class="form-btn cancel" bindtap="hideForm">取消</view>
+      <view class="form-btn save" bindtap="saveAddress">保存</view>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" wx:if="{{!showForm}}" bindtap="showAddForm">+ 新增地址</view>
+</view>

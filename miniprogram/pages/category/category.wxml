@@ -1,0 +1,25 @@
+<!--pages/category/category.wxml-->
+<view class="category-page">
+  <view class="category-sidebar">
+    <view class="sidebar-item {{currentCate === index ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" bindtap="switchCate" data-index="{{index}}" data-id="{{item.id}}">
+      <text>{{item.categoryName}}</text>
+    </view>
+  </view>
+  <scroll-view class="category-content" scroll-y bindscrolltolower="loadMore">
+    <view class="goods-grid">
+      <view class="goods-card" wx:for="{{goodsList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="goods-img" src="{{item.mainImage ? baseUrl + item.mainImage : '/images/default.png'}}" mode="aspectFill"/>
+        <view class="goods-info">
+          <text class="goods-name">{{item.goodsName}}</text>
+          <view class="goods-price-row">
+            <text class="price">¥{{item.groupPrice}}</text>
+            <text class="price-old">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="load-more" wx:if="{{goodsList.length === 0}}">
+      <text>暂无商品</text>
+    </view>
+  </scroll-view>
+</view>

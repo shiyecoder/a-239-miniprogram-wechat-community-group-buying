@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.SupplierInfoMapper">
+    <select id="findList" resultType="com.community.entity.SupplierInfo">
+        SELECT s.*, u.username, u.audit_status FROM supplier_info s
+        LEFT JOIN sys_user u ON s.user_id = u.id
+        <where>
+            <if test="companyName != null and companyName != ''">
+                AND s.company_name LIKE CONCAT('%', #{companyName}, '%')
+            </if>
+            <if test="auditStatus != null">
+                AND u.audit_status = #{auditStatus}
+            </if>
+        </where>
+        ORDER BY s.create_time DESC
+    </select>
+    <select id="findById" resultType="com.community.entity.SupplierInfo">
+        SELECT s.*, u.username, u.audit_status FROM supplier_info s
+        LEFT JOIN sys_user u ON s.user_id = u.id WHERE s.id = #{id}
+    </select>
+    <select id="findByUserId" resultType="com.community.entity.SupplierInfo">
+        SELECT s.*, u.username, u.audit_status FROM supplier_info s
+        LEFT JOIN sys_user u ON s.user_id = u.id WHERE s.user_id = #{userId}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO supplier_info (user_id, company_name, contact_name, contact_phone, business_license, address, description)
+        VALUES (#{userId}, #{companyName}, #{contactName}, #{contactPhone}, #{businessLicense}, #{address}, #{description})
+    </insert>
+    <update id="update">
+        UPDATE supplier_info
+        <set>
+            <if test="companyName != null">company_name = #{companyName},</if>
+            <if test="contactName != null">contact_name = #{contactName},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="businessLicense != null">business_license = #{businessLicense},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="description != null">description = #{description},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">DELETE FROM supplier_info WHERE id = #{id}</delete>
+</mapper>

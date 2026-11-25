@@ -1,0 +1,116 @@
+<template>
+  <div class="page-container">
+    <div class="search-bar">
+      <el-input v-model="query.orderNo" placeholder="搜索订单号" clearable style="width: 180px" @clear="loadData" />
+      <el-select v-model="query.status" placeholder="订单状态" clearable style="width: 130px" @change="loadData">
+        <el-option label="待付款" :value="0" />
+        <el-option label="待发货" :value="1" />
+        <el-option label="待自提" :value="2" />
+        <el-option label="已完成" :value="3" />
+        <el-option label="已取消" :value="4" />
+        <el-option label="退款中" :value="5" />
+        <el-option label="待成团" :value="6" />
+      </el-select>
+      <el-button type="primary" @click="loadData"><el-icon><Search /></el-icon>查询</el-button>
+    </div>
+
+    <el-table :data="tableData" stripe v-loading="loading">
+      <el-table-column type="index" label="序号" width="60" align="center" />
+      <el-table-column prop="orderNo" label="订单号" min-width="170" />
+      <el-table-column prop="goodsName" label="商品名称" min-width="140" show-overflow-tooltip />
+      <el-table-column prop="username" label="买家" min-width="80" />
+      <el-table-column label="收货人" min-width="180">
+        <template #default="{ row }">
+          <div v-if="row.receiverName">
+            <div>{{ row.receiverName }} <span style="color:#999">{{ row.receiverPhone }}</span></div>
+            <div style="color:#666;font-size:12px;line-height:1.4;">{{ row.receiverAddress }}</div>
+          </div>
+          <span v-else class="text-muted">-</span>
+        </template>
+      </el-table-column>
+      <el-table-column prop="quantity" label="数量" min-width="60" />
+      <el-table-column prop="totalAmount" label="总价(元)" min-width="90" />
+      <el-table-column prop="leaderName" label="团长" min-width="80" />
+      <el-table-column prop="status" label="状态" min-width="80" align="center">
+        <template #default="{ row }">
+          <el-tag :type="{ 0: 'warning', 1: 'primary', 2: '', 3: 'success', 4: 'info', 5: 'danger', 6: 'warning' }[row.status] || ''" size="small">{{ {0:'待付款',1:'待发货',2:'待自提',3:'已完成',4:'已取消',5:'退款中',6:'待成团'}[row.status] || '未知' }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column prop="createTime" label="下单时间" min-width="160">
+        <template #default="{ row }">{{ $formatTime(row.createTime) }}</template>
+      </el-table-column>
+      <el-table-column label="操作" width="180" align="center" fixed="right">
+        <template #default="{ row }">
+          <el-button v-if="row.status === 1" type="success" link size="small" @click="handleShip(row)">发货</el-button>
+          <el-popconfirm v-if="row.status === 5" title="确定同意退款吗？" @confirm="handleRefund(row, true)">
+            <template #reference>
+              <el-button type="warning" link size="small">同意退款</el-button>
+            </template>
+          </el-popconfirm>
+          <el-popconfirm v-if="row.status === 5" title="确定拒绝退款吗？" @confirm="handleRefund(row, false)">
+            <template #reference>
+              <el-button type="danger" link size="small">拒绝</el-button>
+            </template>
+          </el-popconfirm>
+          <span v-if="row.status !== 1 && row.status !== 5" class="text-muted">-</span>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <div class="pagination-bar">
+      <el-pagination v-model:current-page="query.pageNum" v-model:page-size="query.pageSize" :page-sizes="[10,20,50]" :total="total" layout="total, sizes, prev, pager, next, jumper" @size-change="loadData" @current-change="loadData" />
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import request from '../../utils/request'
+
+const loading = ref(false)
+const tableData = ref([])
+const total = ref(0)
+const query = ref({ orderNo: '', status: '', pageNum: 1, pageSize: 10 })
+
+const user = computed(() => {
+  const u = sessionStorage.getItem('user')
+  return u ? JSON.parse(u) : {}
+})
+
+const loadData = async () => {
+  loading.value = true
+  try {
+    const params = { ...query.value, supplierId: user.value.id }
+    const res = await request.get('/order/list', { params })
+    tableData.value = res.data.list || []
+    total.value = res.data.total || 0
+  } finally { loading.value = false }
+}
+
+const handleShip = async (row) => {
+  await request.put(`/order/ship/${row.id}`)
+  ElMessage.success('发货成功')
+  loadData()
+}
+
+const handleRefund = async (row, agree) => {
+  if (agree) {
+    await request.put(`/order/updateStatus/${row.id}?status=4`)
+    ElMessage.success('已同意退款')
+  } else {
+    await request.put(`/order/updateStatus/${row.id}?status=1`)
+    ElMessage.success('已拒绝退款，订单恢复为待发货')
+  }
+  loadData()
+}
+
+onMounted(() => loadData())
+</script>
+
+<style scoped>
+.page-container { background: #fff; border-radius: 8px; padding: 20px; }
+.search-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.pagination-bar { display: flex; justify-content: flex-end; margin-top: 16px; }
+.text-muted { color: #999; font-size: 13px; }
+</style>

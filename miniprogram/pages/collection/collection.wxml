@@ -1,0 +1,22 @@
+<!-- 我的收藏页面 -->
+<view class="collection-page">
+  <view class="goods-list" wx:if="{{list.length > 0}}">
+    <view class="goods-card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.goodsId}}">
+      <image class="goods-img" src="{{item.goodsImage || '/images/default.png'}}" mode="aspectFill"></image>
+      <view class="goods-info">
+        <view class="goods-name">{{item.goodsName || '商品'}}</view>
+        <view class="goods-bottom">
+          <text class="goods-price">¥{{item.goodsPrice || '0.00'}}</text>
+          <view class="remove-btn" catchtap="removeCollect" data-goodsid="{{item.goodsId}}">取消收藏</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+    <text class="empty-icon">💝</text>
+    <text class="empty-text">暂无收藏商品</text>
+    <view class="empty-btn" bindtap="goHome">去逛逛</view>
+  </view>
+</view>

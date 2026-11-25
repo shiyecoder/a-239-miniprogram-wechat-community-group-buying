@@ -1,0 +1,263 @@
+.address-page {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.address-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.address-card.default {
+  border-left: 6rpx solid #1976d2;
+}
+
+.address-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.default-tag {
+  font-size: 20rpx;
+  color: #1976d2;
+  border: 1rpx solid #1976d2;
+  padding: 2rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 16rpx;
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.address-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+  gap: 6rpx;
+}
+
+.action-icon {
+  font-size: 28rpx;
+  color: #1976d2;
+}
+
+.action-right {
+  display: flex;
+  gap: 30rpx;
+}
+
+/* 添加按钮 */
+.add-btn {
+  position: fixed;
+  bottom: 30rpx;
+  left: 30rpx;
+  right: 30rpx;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1976d2, #2196f3);
+  color: #fff;
+  border-radius: 45rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 16rpx rgba(25, 118, 210, 0.3);
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 表单卡片 */
+.form-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+
+.form-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #303133;
+}
+
+.form-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 0 8rpx;
+}
+
+/* 地图选点 */
+.map-section {
+  margin-bottom: 24rpx;
+}
+
+.map-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.map-wrap {
+  position: relative;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 1rpx solid #e4e7ed;
+}
+
+.address-map {
+  width: 100%;
+  height: 320rpx;
+}
+
+.map-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.map-overlay-icon {
+  font-size: 28rpx;
+}
+
+.map-overlay-text {
+  font-size: 24rpx;
+  color: #fff;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 地区标签 */
+.region-info {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  flex-wrap: wrap;
+}
+
+.region-tag {
+  font-size: 22rpx;
+  color: #1976d2;
+  background: #e3f2fd;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+/* 表单 */
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  border: 1rpx solid #e4e7ed;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 120rpx;
+  border: 1rpx solid #e4e7ed;
+  border-radius: 8rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.form-btn {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.form-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.form-btn.save {
+  background: linear-gradient(135deg, #1976d2, #2196f3);
+  color: #fff;
+}

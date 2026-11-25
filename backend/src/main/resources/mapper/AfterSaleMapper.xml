@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.AfterSaleMapper">
+    <select id="findList" resultType="com.community.entity.AfterSale">
+        SELECT a.*, u.nickname as username FROM after_sale a LEFT JOIN sys_user u ON a.user_id = u.id
+        <where>
+            <if test="orderNo != null and orderNo != ''">AND a.order_no LIKE CONCAT('%', #{orderNo}, '%')</if>
+            <if test="status != null">AND a.status = #{status}</if>
+        </where>
+        ORDER BY a.create_time DESC
+    </select>
+    <select id="findByUserId" resultType="com.community.entity.AfterSale">
+        SELECT * FROM after_sale WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+    <select id="findById" resultType="com.community.entity.AfterSale">
+        SELECT a.*, u.nickname as username FROM after_sale a LEFT JOIN sys_user u ON a.user_id = u.id WHERE a.id = #{id}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO after_sale (order_id, order_no, user_id, type, reason, amount, status)
+        VALUES (#{orderId}, #{orderNo}, #{userId}, #{type}, #{reason}, #{amount}, #{status})
+    </insert>
+    <update id="update">
+        UPDATE after_sale <set><if test="status != null">status = #{status},</if><if test="reply != null">reply = #{reply},</if></set> WHERE id = #{id}
+    </update>
+</mapper>

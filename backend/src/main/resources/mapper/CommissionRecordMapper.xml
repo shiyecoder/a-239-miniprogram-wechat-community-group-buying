@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.CommissionRecordMapper">
+    <select id="findByLeaderId" resultType="com.community.entity.CommissionRecord">
+        SELECT * FROM commission_record WHERE leader_id = #{leaderId} ORDER BY create_time DESC
+    </select>
+    <select id="findAll" resultType="com.community.entity.CommissionRecord">
+        SELECT cr.*, li.real_name as leader_name FROM commission_record cr
+        LEFT JOIN leader_info li ON cr.leader_id = li.user_id
+        ORDER BY cr.create_time DESC
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO commission_record (leader_id, order_id, order_no, amount, status)
+        VALUES (#{leaderId}, #{orderId}, #{orderNo}, #{amount}, #{status})
+    </insert>
+    <update id="update">
+        UPDATE commission_record SET status = #{status} WHERE id = #{id}
+    </update>
+</mapper>

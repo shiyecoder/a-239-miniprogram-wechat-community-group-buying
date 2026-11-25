@@ -1,0 +1,52 @@
+<!--pages/cart/cart.wxml-->
+<view class="cart-page">
+  <!-- 团长提示 -->
+  <view class="leader-tip" wx:if="{{isLeader}}">
+    <text class="leader-tip-icon">👑</text>
+    <text class="leader-tip-title">您当前是团长身份</text>
+    <text class="leader-tip-desc">团长无需使用购物车，请前往工作台管理订单</text>
+    <button class="leader-tip-btn" bindtap="goLeaderCenter">前往团长中心</button>
+  </view>
+
+  <!-- 普通用户购物车 -->
+  <block wx:if="{{!isLeader}}">
+    <view class="cart-list" wx:if="{{cartList.length > 0}}">
+      <view class="cart-item" wx:for="{{cartList}}" wx:key="id">
+        <view class="cart-checkbox" bindtap="toggleSelect" data-index="{{index}}">
+          <text>{{item.selected ? '☑️' : '⬜'}}</text>
+        </view>
+        <image class="cart-img" src="{{item.mainImage ? baseUrl + item.mainImage : '/images/default.png'}}" mode="aspectFill"/>
+        <view class="cart-info">
+          <text class="cart-name">{{item.goodsName}}</text>
+          <text class="price">¥{{item.groupPrice}}</text>
+          <view class="cart-qty">
+            <view class="qty-btn" bindtap="changeQty" data-index="{{index}}" data-type="minus">-</view>
+            <text class="qty-num">{{item.quantity}}</text>
+            <view class="qty-btn" bindtap="changeQty" data-index="{{index}}" data-type="plus">+</view>
+          </view>
+        </view>
+        <view class="cart-del" bindtap="removeItem" data-index="{{index}}">
+          <text>✕</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:else>
+      <text style="font-size:80rpx;margin-bottom:20rpx">🛒</text>
+      <text>购物车是空的</text>
+      <button class="btn-primary" style="margin-top:30rpx;width:300rpx;font-size:28rpx" bindtap="goShopping">去逛逛</button>
+    </view>
+
+    <view class="cart-bottom" wx:if="{{cartList.length > 0}}">
+      <view class="select-all" bindtap="toggleAll">
+        <text>{{allSelected ? '☑️' : '⬜'}}</text>
+        <text style="margin-left:8rpx">全选</text>
+      </view>
+      <view class="cart-total">
+        <text>合计: </text>
+        <text class="price" style="font-size:36rpx">¥{{totalPrice}}</text>
+      </view>
+      <button class="settle-btn" bindtap="settle">去结算({{selectedCount}})</button>
+    </view>
+  </block>
+</view>

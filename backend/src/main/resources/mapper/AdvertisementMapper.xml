@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.AdvertisementMapper">
+    <select id="findAll" resultType="com.community.entity.Advertisement">
+        SELECT * FROM advertisement ORDER BY sort_order
+    </select>
+    <select id="findList" resultType="com.community.entity.Advertisement">
+        SELECT * FROM advertisement
+        <where>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+        </where>
+        ORDER BY sort_order
+    </select>
+    <select id="findByStatus" resultType="com.community.entity.Advertisement">
+        SELECT * FROM advertisement WHERE status = #{status} ORDER BY sort_order
+    </select>
+    <select id="findById" resultType="com.community.entity.Advertisement">
+        SELECT * FROM advertisement WHERE id = #{id}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO advertisement (title, image, link_url, sort_order, status)
+        VALUES (#{title}, #{image}, #{linkUrl}, #{sortOrder}, #{status})
+    </insert>
+    <update id="update">
+        UPDATE advertisement
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="linkUrl != null">link_url = #{linkUrl},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">DELETE FROM advertisement WHERE id = #{id}</delete>
+</mapper>

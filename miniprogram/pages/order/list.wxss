@@ -1,0 +1,241 @@
+/* 订单列表页样式 */
+.order-list {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 标签栏 */
+.tabs {
+  display: flex;
+  background: #fff;
+  padding: 0 10rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab.active {
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  background: #1976d2;
+  border-radius: 2rpx;
+}
+
+/* 订单滚动区 */
+.order-scroll {
+  height: calc(100vh - 80rpx);
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+
+/* 订单卡片 */
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.status-0 { color: #ff9800; }
+.status-1 { color: #1976d2; }
+.status-2 { color: #4caf50; }
+.status-3 { color: #999; }
+.status-4 { color: #f44336; }
+.status-5 { color: #9c27b0; }
+.status-6 { color: #e64340; }
+
+/* 商品信息 */
+.order-goods {
+  display: flex;
+  padding: 20rpx 0;
+}
+
+.goods-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.goods-info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  color: #333;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.goods-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goods-price {
+  font-size: 30rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.goods-qty {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 提货码 */
+.pickup-code-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  margin: 0 -24rpx;
+  background: #fff8e1;
+  border-radius: 8rpx;
+}
+.pickup-label { font-size: 24rpx; color: #e65100; }
+.pickup-value { font-size: 32rpx; color: #e65100; font-weight: bold; letter-spacing: 4rpx; margin-left: 8rpx; }
+
+/* 底部操作 */
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.order-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  padding: 10rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  background: linear-gradient(135deg, #1976d2, #2196f3);
+  color: #fff;
+}
+
+.action-btn.cancel {
+  background: #fff;
+  color: #999;
+  border: 1rpx solid #ddd;
+}
+
+.action-btn.warn {
+  background: #fff;
+  color: #ff9800;
+  border: 1rpx solid #ff9800;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ===== 退款申请弹窗 ===== */
+.refund-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+.refund-panel {
+  width: 85%; background: #fff; border-radius: 20rpx;
+  padding: 40rpx 36rpx; display: flex; flex-direction: column; align-items: center;
+}
+.refund-title {
+  font-size: 34rpx; font-weight: bold; color: #333; margin-bottom: 16rpx;
+}
+.refund-amount {
+  font-size: 28rpx; color: #ff9800; margin-bottom: 24rpx;
+}
+.refund-input {
+  width: 100%; height: 200rpx; border: 1rpx solid #ddd; border-radius: 12rpx;
+  padding: 20rpx; font-size: 28rpx; box-sizing: border-box;
+  background: #f9f9f9; margin-bottom: 30rpx;
+}
+.refund-btns {
+  display: flex; width: 100%; justify-content: space-between;
+}
+.refund-btn {
+  width: 48%; height: 80rpx; line-height: 80rpx; text-align: center;
+  border-radius: 40rpx; font-size: 30rpx;
+}
+.refund-btn.cancel {
+  background: #f5f5f5; color: #666;
+}
+.refund-btn.confirm {
+  background: #ff9800; color: #fff;
+}

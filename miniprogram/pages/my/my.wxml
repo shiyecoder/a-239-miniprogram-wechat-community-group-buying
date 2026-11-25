@@ -1,0 +1,142 @@
+<!-- 我的页面 -->
+<view class="my-page">
+  <!-- 用户信息卡片 -->
+  <view class="user-header">
+    <view class="user-info">
+      <image class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view class="user-detail" wx:if="{{isLogin}}">
+        <view class="nickname">{{userInfo.nickname || userInfo.username}}</view>
+        <view class="role-tag">{{roleText}}</view>
+      </view>
+      <view class="user-detail" wx:else bindtap="goLogin">
+        <view class="nickname">点击登录</view>
+        <view class="login-tip">登录后享受更多服务</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 团长数据概览（仅团长可见） -->
+  <view class="leader-stats" wx:if="{{isLeader && isLogin}}">
+    <view class="leader-stat-item">
+      <view class="leader-stat-value">{{leaderStats.todayOrders || 0}}</view>
+      <view class="leader-stat-label">今日订单</view>
+    </view>
+    <view class="leader-stat-item">
+      <view class="leader-stat-value">¥{{leaderStats.todaySales || '0.00'}}</view>
+      <view class="leader-stat-label">今日销售</view>
+    </view>
+    <view class="leader-stat-item">
+      <view class="leader-stat-value">¥{{leaderStats.totalCommission || '0.00'}}</view>
+      <view class="leader-stat-label">累计佣金</view>
+    </view>
+    <view class="leader-stat-item">
+      <view class="leader-stat-value">{{leaderStats.totalOrders || 0}}</view>
+      <view class="leader-stat-label">累计订单</view>
+    </view>
+  </view>
+
+  <!-- 团长快捷操作（仅团长可见） -->
+  <view class="leader-actions" wx:if="{{isLeader && isLogin}}">
+    <view class="leader-action-title">团长工作台</view>
+    <view class="leader-action-grid">
+      <view class="leader-action-item" bindtap="goPage" data-url="/pages/leader/verify">
+        <view class="action-icon-wrap verify-bg">
+          <text class="action-icon">📱</text>
+        </view>
+        <text class="action-text">核销提货</text>
+      </view>
+      <view class="leader-action-item" bindtap="goPage" data-url="/pages/leader/orders">
+        <view class="action-icon-wrap orders-bg">
+          <text class="action-icon">📋</text>
+        </view>
+        <text class="action-text">订单管理</text>
+      </view>
+      <view class="leader-action-item" bindtap="goPage" data-url="/pages/leader/commission">
+        <view class="action-icon-wrap commission-bg">
+          <text class="action-icon">💰</text>
+        </view>
+        <text class="action-text">佣金明细</text>
+      </view>
+      <view class="leader-action-item" bindtap="goPage" data-url="/pages/leader/index">
+        <view class="action-icon-wrap center-bg">
+          <text class="action-icon">👑</text>
+        </view>
+        <text class="action-text">团长中心</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口（普通用户可见） -->
+  <view class="order-section" wx:if="{{isLogin && !isLeader}}">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <view class="view-all" bindtap="goOrderList" data-tab="-1">
+        <text>全部订单</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+    <view class="order-shortcuts">
+      <view class="shortcut-item" bindtap="goOrderList" data-tab="0">
+        <text class="shortcut-icon">💰</text>
+        <text class="shortcut-text">待付款</text>
+        <text class="badge" wx:if="{{orderCounts.unpaid > 0}}">{{orderCounts.unpaid}}</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-tab="1">
+        <text class="shortcut-icon">📦</text>
+        <text class="shortcut-text">待发货</text>
+        <text class="badge" wx:if="{{orderCounts.unshipped > 0}}">{{orderCounts.unshipped}}</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-tab="2">
+        <text class="shortcut-icon">🚚</text>
+        <text class="shortcut-text">待收货</text>
+        <text class="badge" wx:if="{{orderCounts.unreceived > 0}}">{{orderCounts.unreceived}}</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-tab="6">
+        <text class="shortcut-icon">👥</text>
+        <text class="shortcut-text">待成团</text>
+        <text class="badge" wx:if="{{orderCounts.grouping > 0}}">{{orderCounts.grouping}}</text>
+      </view>
+      <view class="shortcut-item" bindtap="goOrderList" data-tab="3">
+        <text class="shortcut-icon">✅</text>
+        <text class="shortcut-text">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单（普通用户可见） -->
+  <view class="menu-section" wx:if="{{!isLeader}}">
+    <view class="menu-item" bindtap="goPage" data-url="/pages/collection/collection">
+      <text class="menu-icon">💝</text>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/address/address">
+      <text class="menu-icon">📍</text>
+      <text class="menu-text">地址管理</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-url="/pages/order/list">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">全部订单</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goPage" data-url="/pages/profile/profile">
+      <text class="menu-icon">👤</text>
+      <text class="menu-text">个人设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="about">
+      <text class="menu-icon">ℹ️</text>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{isLogin}}" bindtap="logout">退出登录</view>
+
+</view>

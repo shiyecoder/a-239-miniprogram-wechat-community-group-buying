@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.GoodsMapper">
+    <select id="findList" resultType="com.community.entity.Goods">
+        SELECT g.*, c.category_name, si.company_name as supplier_name
+        FROM goods g
+        LEFT JOIN goods_category c ON g.category_id = c.id
+        LEFT JOIN supplier_info si ON g.supplier_id = si.user_id
+        <where>
+            <if test="goodsName != null and goodsName != ''">
+                AND g.goods_name LIKE CONCAT('%', #{goodsName}, '%')
+            </if>
+            <if test="categoryId != null">AND g.category_id = #{categoryId}</if>
+            <if test="supplierId != null">AND g.supplier_id = #{supplierId}</if>
+            <if test="status != null">AND g.status = #{status}</if>
+        </where>
+        ORDER BY g.create_time DESC
+    </select>
+    <select id="findById" resultType="com.community.entity.Goods">
+        SELECT g.*, c.category_name, si.company_name as supplier_name
+        FROM goods g
+        LEFT JOIN goods_category c ON g.category_id = c.id
+        LEFT JOIN supplier_info si ON g.supplier_id = si.user_id
+        WHERE g.id = #{id}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO goods (goods_name, category_id, supplier_id, price, group_price, stock, sales,
+            main_image, images, description, unit, group_num, group_hours, status)
+        VALUES (#{goodsName}, #{categoryId}, #{supplierId}, #{price}, #{groupPrice}, #{stock}, #{sales},
+            #{mainImage}, #{images}, #{description}, #{unit}, #{groupNum}, #{groupHours}, #{status})
+    </insert>
+    <update id="update">
+        UPDATE goods
+        <set>
+            <if test="goodsName != null">goods_name = #{goodsName},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="groupPrice != null">group_price = #{groupPrice},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="sales != null">sales = #{sales},</if>
+            <if test="mainImage != null">main_image = #{mainImage},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="groupNum != null">group_num = #{groupNum},</if>
+            <if test="groupHours != null">group_hours = #{groupHours},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="auditReason != null">audit_reason = #{auditReason},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">
+        DELETE FROM goods WHERE id = #{id}
+    </delete>
+    <select id="salesByCategory" resultType="java.util.Map">
+        SELECT c.category_name as name, IFNULL(SUM(o.total_amount), 0) as value
+        FROM goods_category c
+        LEFT JOIN goods g ON c.id = g.category_id
+        LEFT JOIN orders o ON g.id = o.goods_id AND o.status IN (2,3,4,5)
+        GROUP BY c.id, c.category_name
+        ORDER BY value DESC
+    </select>
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM goods WHERE status = 1
+    </select>
+</mapper>

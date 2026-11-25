@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.GroupActivityMapper">
+    <select id="findList" resultType="com.community.entity.GroupActivity">
+        SELECT ga.*, g.goods_name FROM group_activity ga LEFT JOIN goods g ON ga.goods_id = g.id
+        <where><if test="status != null">AND ga.status = #{status}</if></where>
+        ORDER BY ga.create_time DESC
+    </select>
+    <select id="findById" resultType="com.community.entity.GroupActivity">
+        SELECT ga.*, g.goods_name FROM group_activity ga LEFT JOIN goods g ON ga.goods_id = g.id WHERE ga.id = #{id}
+    </select>
+    <select id="findActiveByGoodsId" resultType="com.community.entity.GroupActivity">
+        SELECT ga.*, g.goods_name FROM group_activity ga LEFT JOIN goods g ON ga.goods_id = g.id
+        WHERE ga.goods_id = #{goodsId} AND ga.status = 0 AND ga.expire_time > NOW()
+        ORDER BY ga.create_time DESC LIMIT 1
+    </select>
+    <select id="findActiveListByGoodsId" resultType="com.community.entity.GroupActivity">
+        SELECT ga.*, g.goods_name FROM group_activity ga LEFT JOIN goods g ON ga.goods_id = g.id
+        WHERE ga.goods_id = #{goodsId} AND ga.status = 0 AND ga.expire_time > NOW()
+        ORDER BY ga.current_num DESC
+    </select>
+    <select id="findExpired" resultType="com.community.entity.GroupActivity">
+        SELECT * FROM group_activity WHERE status = 0 AND expire_time &lt;= NOW()
+    </select>
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM group_activity
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO group_activity (goods_id, required_num, current_num, status, expire_time)
+        VALUES (#{goodsId}, #{requiredNum}, #{currentNum}, #{status}, #{expireTime})
+    </insert>
+    <update id="update">
+        UPDATE group_activity <set>
+            <if test="currentNum != null">current_num = #{currentNum},</if>
+            <if test="status != null">status = #{status},</if>
+        </set> WHERE id = #{id}
+    </update>
+</mapper>

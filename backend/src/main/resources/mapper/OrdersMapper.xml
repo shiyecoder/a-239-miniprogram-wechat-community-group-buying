@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.mapper.OrdersMapper">
+    <select id="findList" resultType="com.community.entity.Orders">
+        SELECT o.*, u.nickname as username, l.community_name as communityName, l.real_name as leaderName
+        FROM orders o
+        LEFT JOIN sys_user u ON o.user_id = u.id
+        LEFT JOIN leader_info l ON o.leader_id = l.user_id
+        <if test="supplierId != null">LEFT JOIN goods g ON o.goods_id = g.id</if>
+        <where>
+            <if test="orderNo != null and orderNo != ''">AND o.order_no LIKE CONCAT('%', #{orderNo}, '%')</if>
+            <if test="userId != null">AND o.user_id = #{userId}</if>
+            <if test="leaderId != null">AND o.leader_id = #{leaderId}</if>
+            <if test="status != null">AND o.status = #{status}</if>
+            <if test="goodsName != null and goodsName != ''">AND o.goods_name LIKE CONCAT('%', #{goodsName}, '%')</if>
+            <if test="supplierId != null">AND g.supplier_id = #{supplierId}</if>
+        </where>
+        ORDER BY o.create_time DESC
+    </select>
+    <select id="findById" resultType="com.community.entity.Orders">
+        SELECT o.*, u.nickname as username, l.community_name as communityName, l.real_name as leaderName
+        FROM orders o
+        LEFT JOIN sys_user u ON o.user_id = u.id
+        LEFT JOIN leader_info l ON o.leader_id = l.user_id
+        WHERE o.id = #{id}
+    </select>
+    <select id="findByOrderNo" resultType="com.community.entity.Orders">
+        SELECT o.*, u.nickname as username, l.community_name as communityName, l.real_name as leaderName
+        FROM orders o
+        LEFT JOIN sys_user u ON o.user_id = u.id
+        LEFT JOIN leader_info l ON o.leader_id = l.user_id
+        WHERE o.order_no = #{orderNo}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO orders (order_no, user_id, leader_id, goods_id, goods_name, goods_image,
+            price, quantity, total_amount, status, pickup_code, pickup_address,
+            receiver_name, receiver_phone, receiver_address, group_id, remark)
+        VALUES (#{orderNo}, #{userId}, #{leaderId}, #{goodsId}, #{goodsName}, #{goodsImage},
+            #{price}, #{quantity}, #{totalAmount}, #{status}, #{pickupCode}, #{pickupAddress},
+            #{receiverName}, #{receiverPhone}, #{receiverAddress}, #{groupId}, #{remark})
+    </insert>
+    <update id="update">
+        UPDATE orders
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="pickupCode != null">pickup_code = #{pickupCode},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+            <if test="shipTime != null">ship_time = #{shipTime},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="cancelTime != null">cancel_time = #{cancelTime},</if>
+            <if test="groupId != null">group_id = #{groupId},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <select id="countByDate" resultType="java.util.Map">
+        SELECT DATE(create_time) as date, COUNT(*) as count
+        FROM orders WHERE create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE(create_time) ORDER BY date
+    </select>
+    <select id="salesByDate" resultType="java.util.Map">
+        SELECT DATE(create_time) as date, IFNULL(SUM(total_amount), 0) as amount
+        FROM orders WHERE status IN (2,3,4,5) AND create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE(create_time) ORDER BY date
+    </select>
+    <select id="countByStatus" resultType="java.util.Map">
+        SELECT status as name, COUNT(*) as value FROM orders GROUP BY status
+    </select>
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM orders
+    </select>
+    <select id="totalSales" resultType="java.util.Map">
+        SELECT IFNULL(SUM(total_amount), 0) as total FROM orders WHERE status IN (2,3,4,5)
+    </select>
+    <select id="salesBySupplier" resultType="java.util.Map">
+        SELECT DATE(o.create_time) as date, IFNULL(SUM(o.total_amount), 0) as amount
+        FROM orders o LEFT JOIN goods g ON o.goods_id = g.id
+        WHERE g.supplier_id = #{supplierId} AND o.status IN (2,3,4,5)
+        AND o.create_time >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+        GROUP BY DATE(o.create_time) ORDER BY date
+    </select>
+    <select id="supplierRanking" resultType="java.util.Map">
+        SELECT si.company_name as name, IFNULL(SUM(o.total_amount), 0) as value
+        FROM orders o
+        LEFT JOIN goods g ON o.goods_id = g.id
+        LEFT JOIN supplier_info si ON g.supplier_id = si.user_id
+        WHERE o.status IN (2,3,4,5) AND si.company_name IS NOT NULL
+        GROUP BY si.company_name
+        ORDER BY value DESC
+        LIMIT 10
+    </select>
+    <select id="goodsRankBySupplier" resultType="java.util.Map">
+        SELECT o.goods_name as name, IFNULL(SUM(o.quantity), 0) as value
+        FROM orders o LEFT JOIN goods g ON o.goods_id = g.id
+        WHERE g.supplier_id = #{supplierId} AND o.status IN (2,3,4,5)
+        GROUP BY o.goods_name ORDER BY value DESC LIMIT 8
+    </select>
+    <select id="countBySupplier" resultType="java.util.Map">
+        SELECT
+          COUNT(DISTINCT g.id) as goodsCount,
+          COUNT(o.id) as orderCount,
+          IFNULL(SUM(o.total_amount), 0) as totalSales,
+          SUM(CASE WHEN o.status = 1 THEN 1 ELSE 0 END) as pendingShip
+        FROM goods g LEFT JOIN orders o ON g.id = o.goods_id AND o.status IN (1,2,3,4,5)
+        WHERE g.supplier_id = #{supplierId}
+    </select>
+    <select id="countByGroupAndUser" resultType="int">
+        SELECT COUNT(*) FROM orders WHERE group_id = #{groupId} AND user_id = #{userId} AND status != 4
+    </select>
+    <update id="updateStatusByGroupId">
+        UPDATE orders SET status = #{status} WHERE group_id = #{groupId} AND status = #{oldStatus}
+    </update>
+    <select id="findByGroupId" resultType="com.community.entity.Orders">
+        SELECT * FROM orders WHERE group_id = #{groupId} AND status != 4
+    </select>
+</mapper>

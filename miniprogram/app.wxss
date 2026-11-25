@@ -1,0 +1,89 @@
+/* app.wxss - 全局样式 */
+page {
+  background-color: #f5f6fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+/* 通用卡片 */
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+/* 主色按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1976d2, #2196f3);
+  color: #fff;
+  border: none;
+  border-radius: 44rpx;
+  height: 88rpx;
+  font-size: 32rpx;
+  padding: 0;
+  line-height: 1;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* 价格样式 */
+.price {
+  color: #f56c6c;
+  font-weight: bold;
+}
+
+.price-old {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 24rpx;
+  margin-left: 8rpx;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+.tag-primary { background: #e6f0ff; color: #1976d2; }
+.tag-success { background: #e8f5e9; color: #2e7d32; }
+.tag-warning { background: #fff8e1; color: #e6a23c; }
+.tag-danger { background: #fce4ec; color: #f56c6c; }
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.4;
+}
+
+/* flex布局 */
+.flex { display: flex; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-column { display: flex; flex-direction: column; }

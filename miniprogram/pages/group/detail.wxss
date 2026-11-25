@@ -1,0 +1,47 @@
+.group-detail-page { padding: 24rpx; padding-bottom: 160rpx; background: #f5f5f5; min-height: 100vh; box-sizing: border-box; }
+.goods-card { display: flex; background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.goods-img { width: 160rpx; height: 160rpx; border-radius: 12rpx; flex-shrink: 0; }
+.goods-info { flex: 1; margin-left: 20rpx; display: flex; flex-direction: column; justify-content: center; }
+.goods-name { font-size: 30rpx; font-weight: bold; color: #333; margin-bottom: 12rpx; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.goods-price-row { display: flex; align-items: baseline; }
+.goods-price { font-size: 36rpx; font-weight: bold; color: #e53935; }
+.goods-price-old { font-size: 24rpx; color: #999; text-decoration: line-through; margin-left: 12rpx; }
+
+.group-status-card { background: #fff; border-radius: 16rpx; padding: 30rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); margin-bottom: 20rpx; }
+.status-header { text-align: center; margin-bottom: 24rpx; }
+.status-label { font-size: 34rpx; font-weight: bold; color: #e65100; }
+.status-label.success { color: #4caf50; }
+.status-label.expired { color: #999; }
+
+.countdown-section { text-align: center; margin-bottom: 30rpx; }
+.countdown-tip { font-size: 24rpx; color: #999; }
+.countdown-display { margin-top: 10rpx; }
+.countdown-num { font-size: 40rpx; font-weight: bold; color: #e65100; letter-spacing: 4rpx; font-family: 'Courier New', monospace; }
+
+.progress-section { display: flex; align-items: center; margin-bottom: 30rpx; padding: 20rpx; background: #fff8f0; border-radius: 12rpx; }
+.progress-ring { width: 120rpx; height: 120rpx; border-radius: 50%; background: linear-gradient(135deg, #ffe0b2, #ffcc80); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.progress-inner { display: flex; align-items: baseline; }
+.progress-num { font-size: 36rpx; font-weight: bold; color: #e65100; }
+.progress-slash { font-size: 24rpx; color: #999; margin: 0 4rpx; }
+.progress-total { font-size: 28rpx; color: #999; }
+.progress-bar-wrap { flex: 1; margin-left: 24rpx; }
+.progress-bar-bg { height: 12rpx; background: #ffe0b2; border-radius: 6rpx; overflow: hidden; margin-bottom: 12rpx; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, #ff9800, #e65100); border-radius: 6rpx; }
+.progress-text { font-size: 26rpx; color: #666; }
+.progress-text.success { color: #4caf50; }
+.highlight { color: #e65100; font-weight: bold; }
+
+.rule-section { border-top: 1rpx solid #f0f0f0; padding-top: 24rpx; }
+.rule-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; }
+.rule-list { display: flex; justify-content: space-between; }
+.rule-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.rule-step { width: 40rpx; height: 40rpx; border-radius: 50%; background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; font-size: 22rpx; display: flex; align-items: center; justify-content: center; margin-bottom: 8rpx; }
+.rule-text { font-size: 22rpx; color: #666; text-align: center; }
+
+.bottom-btn-wrap { position: fixed; bottom: 0; left: 0; right: 0; padding: 20rpx 40rpx; background: #fff; box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.06); }
+.join-btn { background: linear-gradient(135deg, #ff9800, #e65100); color: #fff; border: none; border-radius: 44rpx; height: 88rpx; font-size: 32rpx; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+.join-btn::after { border: none; }
+.result-tip { text-align: center; font-size: 30rpx; padding: 20rpx 0; }
+.success-tip { color: #4caf50; }
+.expired-tip { color: #999; }
+.joined-tip { text-align: center; font-size: 28rpx; color: #ff9800; padding: 24rpx 0; font-weight: bold; }

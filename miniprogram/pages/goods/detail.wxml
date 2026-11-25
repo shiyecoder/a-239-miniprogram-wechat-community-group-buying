@@ -1,0 +1,81 @@
+<!--pages/goods/detail.wxml-->
+<view class="detail-page">
+  <swiper class="detail-swiper" indicator-dots autoplay>
+    <swiper-item>
+      <image class="detail-img" src="{{goods.mainImage ? baseUrl + goods.mainImage : '/images/default.png'}}" mode="aspectFill"/>
+    </swiper-item>
+  </swiper>
+
+  <view class="detail-info card">
+    <view class="detail-price-row">
+      <text class="price" style="font-size:40rpx" wx:if="{{isGroupGoods}}">¥{{goods.groupPrice}}</text>
+      <text class="price" style="font-size:40rpx" wx:else>¥{{goods.price}}</text>
+      <text class="price-old" style="font-size:28rpx" wx:if="{{isGroupGoods}}">¥{{goods.price}}</text>
+      <text class="tag tag-danger" style="margin-left:16rpx" wx:if="{{isGroupGoods}}">{{goods.groupNum}}人团</text>
+    </view>
+    <text class="detail-name">{{goods.goodsName}}</text>
+    <view class="detail-meta">
+      <text>已售 {{goods.sales || 0}} {{goods.unit || '件'}}</text>
+      <text>库存 {{goods.stock}}</text>
+    </view>
+  </view>
+
+  <!-- 拼团信息 -->
+  <view class="group-section card" wx:if="{{isGroupGoods && !isLeader}}">
+    <view class="group-header">
+      <text class="group-title">🔥 拼团专区</text>
+      <text class="group-rule">{{goods.groupNum}}人成团，{{goods.groupHours || 24}}小时有效</text>
+    </view>
+
+    <!-- 正在进行的拼团 -->
+    <view class="group-list" wx:if="{{groupList.length > 0}}">
+      <view class="group-item" wx:for="{{groupList}}" wx:key="id">
+        <view class="group-item-left">
+          <view class="group-progress-bar">
+            <view class="group-progress-fill" style="width: {{item.currentNum / item.requiredNum * 100}}%"></view>
+          </view>
+          <text class="group-item-text">还差<text class="group-highlight">{{item.requiredNum - item.currentNum}}</text>人成团</text>
+        </view>
+        <view class="group-item-right">
+          <text class="group-people">{{item.currentNum}}/{{item.requiredNum}}人</text>
+          <view class="group-join-btn joined" wx:if="{{item.joined}}">已参团</view>
+          <view class="group-join-btn" wx:else bindtap="goGroupDetail" data-id="{{item.id}}">去参团</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="group-empty" wx:else>
+      <text class="group-empty-text">暂无进行中的拼团，发起新拼团吧</text>
+    </view>
+  </view>
+
+  <view class="detail-section card" wx:if="{{!isLeader}}">
+    <view class="section-title">选择自提点</view>
+    <picker mode="selector" range="{{pickupPoints}}" range-key="pickupAddress" value="{{pickupIndex}}" bindchange="onPickupChange">
+      <view class="picker-row">
+        <text wx:if="{{pickupPoints.length > 0}}">{{pickupPoints[pickupIndex].communityName}} - {{pickupPoints[pickupIndex].realName}}</text>
+        <text wx:else style="color:#999">暂无自提点</text>
+        <text style="color:#999">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="detail-section card">
+    <view class="section-title">商品详情</view>
+    <text class="detail-desc">{{goods.description || '暂无详情'}}</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{!isLeader}}">
+    <view class="bottom-action" bindtap="toggleCollect">
+      <text class="action-icon">{{isCollected ? '❤️' : '🤍'}}</text>
+      <text class="action-text">收藏</text>
+    </view>
+    <view class="bottom-action" bindtap="addToCart">
+      <text class="action-icon">🛒</text>
+      <text class="action-text">加入购物车</text>
+    </view>
+    <button class="group-buy-btn" wx:if="{{isGroupGoods}}" bindtap="startNewGroup">¥{{goods.groupPrice}} 发起拼团</button>
+    <button class="buy-btn" wx:else bindtap="buyNow">立即购买</button>
+  </view>
+</view>

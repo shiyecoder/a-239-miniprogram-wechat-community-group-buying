@@ -1,0 +1,55 @@
+<!-- 核销验证页面 -->
+<view class="verify-page">
+  <view class="header">
+    <text class="header-icon">📱</text>
+    <text class="header-title">提货码核销</text>
+    <text class="header-desc">请输入用户的提货码进行核销</text>
+  </view>
+
+  <!-- 输入提货码 -->
+  <view class="input-section">
+    <view class="code-inputs">
+      <input class="code-input" placeholder="请输入提货码" value="{{pickupCode}}" bindinput="onCodeInput" maxlength="20" />
+    </view>
+    <view class="verify-btn {{pickupCode ? '' : 'disabled'}}" bindtap="verifyCode">核销确认</view>
+  </view>
+
+  <!-- 核销结果 -->
+  <view class="result-section" wx:if="{{verifyResult}}">
+    <view class="result-card {{verifyResult.success ? 'success' : 'fail'}}">
+      <text class="result-icon">{{verifyResult.success ? '✅' : '❌'}}</text>
+      <text class="result-text">{{verifyResult.message}}</text>
+      <view class="result-detail" wx:if="{{verifyResult.order}}">
+        <view class="detail-row">
+          <text class="detail-label">订单编号</text>
+          <text class="detail-value">{{verifyResult.order.id}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">商品名称</text>
+          <text class="detail-value">{{verifyResult.order.goodsName || '商品'}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">数量</text>
+          <text class="detail-value">{{verifyResult.order.quantity}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">金额</text>
+          <text class="detail-value price">¥{{verifyResult.order.totalAmount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日核销记录 -->
+  <view class="history-section">
+    <view class="section-title">今日核销记录（{{verifyHistory.length}}笔）</view>
+    <view class="history-item" wx:for="{{verifyHistory}}" wx:key="id">
+      <view class="history-info">
+        <text class="history-name">{{item.goodsName || '商品'}}</text>
+        <text class="history-time">{{item.time}}</text>
+      </view>
+      <text class="history-price">¥{{item.totalAmount}}</text>
+    </view>
+    <view class="empty-text" wx:if="{{verifyHistory.length === 0}}">暂无核销记录</view>
+  </view>
+</view>

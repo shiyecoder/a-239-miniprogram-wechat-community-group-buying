@@ -1,0 +1,255 @@
+/* 订单详情页样式 */
+.order-detail {
+  background: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  padding: 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+}
+.status-bg-0 { background: linear-gradient(135deg, #ff9800, #ffa726); }
+.status-bg-1 { background: linear-gradient(135deg, #1976d2, #2196f3); }
+.status-bg-2 { background: linear-gradient(135deg, #4caf50, #66bb6a); }
+.status-bg-3 { background: linear-gradient(135deg, #78909c, #90a4ae); }
+.status-bg-4 { background: linear-gradient(135deg, #f44336, #ef5350); }
+.status-bg-5 { background: linear-gradient(135deg, #9c27b0, #ab47bc); }
+.status-icon { font-size: 60rpx; margin-bottom: 12rpx; }
+.status-text { font-size: 36rpx; font-weight: bold; margin-bottom: 8rpx; }
+.status-desc { font-size: 24rpx; opacity: 0.8; }
+.countdown-row { margin-top: 16rpx; display: flex; align-items: center; gap: 12rpx; }
+.countdown-label { font-size: 24rpx; opacity: 0.8; }
+.countdown-time { font-size: 30rpx; font-weight: bold; background: rgba(255,255,255,0.25); padding: 4rpx 16rpx; border-radius: 8rpx; }
+
+/* 提货码醒目卡片 */
+.pickup-card {
+  margin: 20rpx;
+  background: linear-gradient(135deg, #fff8e1, #ffecb3);
+  border: 2rpx dashed #ff9800;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  text-align: center;
+}
+.pickup-card-title {
+  font-size: 28rpx;
+  color: #e65100;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+.pickup-card-code {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #e65100;
+  letter-spacing: 8rpx;
+  padding: 16rpx 0;
+}
+.pickup-card-tip {
+  font-size: 24rpx;
+  color: #f57c00;
+  margin-top: 12rpx;
+}
+
+/* 区块 */
+.section { background: #fff; margin: 20rpx; border-radius: 16rpx; padding: 24rpx; }
+.section-title { font-size: 30rpx; font-weight: bold; color: #333; margin-bottom: 20rpx; padding-bottom: 16rpx; border-bottom: 1rpx solid #f0f0f0; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 12rpx 0; }
+.label { font-size: 26rpx; color: #999; flex-shrink: 0; }
+.value { font-size: 26rpx; color: #333; text-align: right; flex: 1; margin-left: 20rpx; }
+.pickup-code { font-size: 40rpx; font-weight: bold; color: #e64340; letter-spacing: 8rpx; }
+.total-row { padding-top: 16rpx; margin-top: 8rpx; border-top: 1rpx solid #f0f0f0; }
+.total-price { font-size: 36rpx; color: #e64340; font-weight: bold; }
+
+/* 商品 */
+.goods-item { display: flex; padding: 10rpx 0; }
+.goods-img { width: 160rpx; height: 160rpx; border-radius: 12rpx; flex-shrink: 0; }
+.goods-info { flex: 1; margin-left: 20rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.goods-name { font-size: 28rpx; color: #333; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.goods-bottom { display: flex; justify-content: space-between; align-items: center; }
+.goods-price { font-size: 32rpx; color: #e64340; font-weight: bold; }
+.goods-qty { font-size: 26rpx; color: #999; }
+
+/* 底部操作 */
+.bottom-actions { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: flex-end; padding: 20rpx 30rpx; gap: 20rpx; box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05); }
+.action-btn { padding: 16rpx 40rpx; border-radius: 40rpx; font-size: 28rpx; }
+.action-btn.primary { background: linear-gradient(135deg, #1976d2, #2196f3); color: #fff; }
+.action-btn.cancel { background: #fff; color: #999; border: 1rpx solid #ddd; }
+.action-btn.warn { background: #fff; color: #ff9800; border: 1rpx solid #ff9800; }
+
+/* ===== 支付面板 ===== */
+.pay-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6); z-index: 300;
+  display: flex; align-items: flex-end;
+}
+.pay-panel {
+  width: 100%; background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 40rpx 60rpx;
+  position: relative;
+}
+.pay-close {
+  position: absolute; top: 30rpx; right: 36rpx;
+  font-size: 40rpx; color: #999; z-index: 1;
+}
+.pay-amount-section {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20rpx 0 40rpx; border-bottom: 1rpx solid #f0f0f0;
+}
+.pay-label { font-size: 26rpx; color: #999; margin-bottom: 16rpx; }
+.pay-amount { display: flex; align-items: baseline; }
+.pay-symbol { font-size: 36rpx; font-weight: bold; color: #333; margin-right: 4rpx; }
+.pay-number { font-size: 64rpx; font-weight: bold; color: #333; }
+.pay-shop { font-size: 24rpx; color: #bbb; margin-top: 12rpx; }
+
+/* 支付方式 */
+.pay-methods { padding: 24rpx 0; }
+.pay-method {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx 0; border-bottom: 1rpx solid #f5f5f5;
+}
+.method-left { display: flex; align-items: center; gap: 20rpx; }
+.method-icon { font-size: 44rpx; }
+.method-name { font-size: 30rpx; color: #333; font-weight: 500; }
+.method-desc { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.method-radio {
+  width: 36rpx; height: 36rpx; border-radius: 50%;
+  border: 3rpx solid #ddd; box-sizing: border-box;
+}
+.method-radio.checked {
+  border: 3rpx solid #1976d2;
+  background: radial-gradient(circle, #1976d2 40%, transparent 45%);
+}
+
+.pay-confirm-btn {
+  margin-top: 30rpx; height: 90rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  color: #fff; font-size: 32rpx; font-weight: bold;
+  border-radius: 16rpx;
+}
+
+/* ===== 密码面板 ===== */
+.pwd-panel {
+  width: 100%; background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  position: relative;
+}
+.pwd-header {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 40rpx 40rpx 30rpx; position: relative;
+}
+.pwd-header .pay-close {
+  position: absolute; top: 30rpx; left: 36rpx; right: auto;
+}
+.pwd-title { font-size: 32rpx; font-weight: bold; color: #333; }
+.pwd-amount { font-size: 52rpx; font-weight: bold; color: #333; margin-top: 20rpx; }
+.pwd-tip { font-size: 22rpx; color: #999; margin-top: 12rpx; }
+
+.pwd-dots {
+  display: flex; justify-content: center; gap: 20rpx;
+  padding: 30rpx 60rpx;
+}
+.pwd-dot {
+  width: 48rpx; height: 48rpx; border-radius: 50%;
+  border: 2rpx solid #ddd; background: #fff;
+}
+.pwd-dot.filled { background: #333; }
+
+/* 数字键盘 */
+.pwd-keyboard { border-top: 1rpx solid #e8e8e8; }
+.key-row { display: flex; }
+.key {
+  flex: 1; height: 110rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44rpx; color: #333;
+  border-right: 1rpx solid #e8e8e8; border-bottom: 1rpx solid #e8e8e8;
+  background: #fff;
+}
+.key:active { background: #e8e8e8; }
+.key:last-child { border-right: none; }
+.key-empty { background: #f5f5f5; }
+.key-empty:active { background: #f5f5f5; }
+.key-del { font-size: 36rpx; color: #666; }
+
+/* ===== 支付结果 ===== */
+.result-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: #fff; z-index: 400;
+  display: flex; align-items: center; justify-content: center;
+}
+.result-panel {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 60rpx;
+}
+.result-icon {
+  width: 120rpx; height: 120rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60rpx; color: #fff; margin-bottom: 30rpx;
+}
+.result-icon.success { background: linear-gradient(135deg, #07c160, #06ad56); }
+.result-title { font-size: 36rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; }
+.result-amount { font-size: 56rpx; font-weight: bold; color: #333; margin-bottom: 20rpx; }
+.result-tip { font-size: 26rpx; color: #999; margin-bottom: 60rpx; }
+.result-btn {
+  width: 400rpx; height: 88rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1976d2, #2196f3);
+  color: #fff; font-size: 30rpx; border-radius: 44rpx;
+}
+
+/* ===== 拼团进度 ===== */
+.group-progress-bar {
+  height: 12rpx; background: #f0f0f0; border-radius: 6rpx;
+  margin: 16rpx 0 12rpx;
+  overflow: hidden;
+}
+.group-progress-fill {
+  height: 100%; background: linear-gradient(90deg, #e64340, #ff6b6b);
+  border-radius: 6rpx; transition: width 0.3s;
+}
+.group-tip-text {
+  font-size: 24rpx; color: #e64340; text-align: center;
+}
+.status-bg-6 {
+  background: linear-gradient(135deg, #e64340, #ff6b6b);
+}
+
+/* ===== 退款申请弹窗 ===== */
+.refund-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+.refund-panel {
+  width: 85%; background: #fff; border-radius: 20rpx;
+  padding: 40rpx 36rpx; display: flex; flex-direction: column; align-items: center;
+}
+.refund-title {
+  font-size: 34rpx; font-weight: bold; color: #333; margin-bottom: 16rpx;
+}
+.refund-amount {
+  font-size: 28rpx; color: #ff9800; margin-bottom: 24rpx;
+}
+.refund-input {
+  width: 100%; height: 200rpx; border: 1rpx solid #ddd; border-radius: 12rpx;
+  padding: 20rpx; font-size: 28rpx; box-sizing: border-box;
+  background: #f9f9f9; margin-bottom: 30rpx;
+}
+.refund-btns {
+  display: flex; width: 100%; justify-content: space-between;
+}
+.refund-btn {
+  width: 48%; height: 80rpx; line-height: 80rpx; text-align: center;
+  border-radius: 40rpx; font-size: 30rpx;
+}
+.refund-btn.cancel {
+  background: #f5f5f5; color: #666;
+}
+.refund-btn.confirm {
+  background: #ff9800; color: #fff;
+}

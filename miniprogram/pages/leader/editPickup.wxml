@@ -1,0 +1,28 @@
+<view class="edit-page">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">社区名称</text>
+      <input class="form-input" value="{{form.communityName}}" bindinput="onInput" data-field="communityName" placeholder="请输入社区名称" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">小区地址</text>
+      <view class="form-input-row">
+        <input class="form-input flex-input" value="{{form.communityAddress}}" bindinput="onInput" data-field="communityAddress" placeholder="请输入或选择小区地址" />
+        <view class="map-btn" bindtap="chooseCommunityAddress">📍</view>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">提货地址</text>
+      <view class="form-input-row">
+        <input class="form-input flex-input" value="{{form.pickupAddress}}" bindinput="onInput" data-field="pickupAddress" placeholder="请输入或选择提货地址" />
+        <view class="map-btn" bindtap="chooseAddress">📍</view>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="number" value="{{form.phone}}" bindinput="onInput" data-field="phone" placeholder="请输入联系电话" maxlength="11" />
+    </view>
+  </view>
+
+  <view class="save-btn" bindtap="save">保存修改</view>
+</view>
